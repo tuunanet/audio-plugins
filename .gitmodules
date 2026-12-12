@@ -1,0 +1,3 @@
+[submodule "robot-voice/modules/iPlug2"]
+	path = robot-voice/modules/iPlug2
+	url = https://github.com/iPlug2/iPlug2.git
