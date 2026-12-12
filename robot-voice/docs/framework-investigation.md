@@ -152,3 +152,7 @@ Exact pins and licences: `THIRD_PARTY_NOTICES.md`.
    `cmake_minimum_required` below 3.5 would fail.
 5. **Unpinned upstream defaults.** iPlug2's own download scripts track
    `master`/`main`. The project wraps them with explicit pins.
+6. **NVIDIA GLX teardown.** Closing an editor during playback blocks the main
+   thread in `drmSyncobjTimelineWait` (driver 580.196.07, XWayland). Software
+   GL avoids it; tracked as `ap-dxm`. Not a plugin defect, but it will look
+   like a crash to a user.

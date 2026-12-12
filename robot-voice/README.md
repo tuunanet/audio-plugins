@@ -129,6 +129,28 @@ Verified output:
 The same works for VST3 through `VST3_PATH` and `engine.vst3_plugins`.
 SoundCraft runs on XWayland by default, which matches iPlug2's X11-only editor.
 
+### Known issue: closing the editor on NVIDIA + XWayland
+
+With NVIDIA driver `580.196.07`, closing a plugin editor while audio is playing
+can freeze SoundCraft's UI (audio keeps playing). A captured stack shows the
+main thread blocked in:
+
+```
+drmSyncobjTimelineWait ← libnvidia-glcore ← libGLX_nvidia
+```
+
+i.e. the GPU driver never signals the fence during GL context teardown. It is
+not a plugin lock and not the DSP. Closing while stopped does not reproduce it.
+
+Workaround: run the host with software GL, which affects only the plugin
+editors, not SoundCraft's own renderer:
+
+```
+LIBGL_ALWAYS_SOFTWARE=1 soundcraft
+```
+
+Tracked as `ap-dxm`.
+
 Audio processing was verified by inserting on the master bus and bouncing:
 
 ```
