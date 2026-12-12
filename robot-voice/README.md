@@ -19,6 +19,7 @@ documented future target, not a claimed one.
 | SoundCraft discovers the CLAP | **Verified** via SoundCraft's engine command |
 | SoundCraft discovers the VST3 | **Verified** via SoundCraft's engine command |
 | SoundCraft instantiates and processes audio | **Verified** by bounce comparison (see below) |
+| GitHub Actions CI | **Verified**: run 48978523018, Linux build + CLAP validation + pluginval + guardrails |
 | Plugin editor inside a DAW | **Not yet verified** interactively |
 | macOS / Windows builds | **Not built** |
 | AAX / Pro Tools | **Not built, not claimed** |
