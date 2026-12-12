@@ -142,8 +142,9 @@ drmSyncobjTimelineWait ← libnvidia-glcore ← libGLX_nvidia
 i.e. the GPU driver never signals the fence during GL context teardown. It is
 not a plugin lock and not the DSP. Closing while stopped does not reproduce it.
 
-Workaround: run the host with software GL, which affects only the plugin
-editors, not SoundCraft's own renderer:
+Workaround: run the host with software GL. This affects libGL/GLX consumers,
+i.e. the plugin editor; how much of SoundCraft's own UI goes through GLX is
+its own business:
 
 ```
 LIBGL_ALWAYS_SOFTWARE=1 soundcraft
