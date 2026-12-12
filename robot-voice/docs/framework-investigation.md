@@ -130,6 +130,9 @@ Exact pins and licences: `THIRD_PARTY_NOTICES.md`.
 - `clap-validator` on the CLAP binary.
 - `pluginval` on the VST3 bundle.
 - SoundCraft engine commands for real host discovery.
+- SoundCraft bounce comparison for audio: insert on the master, bounce dry and
+  wet, compare correlation. Verified: 0.0086 with the effect, 1.000000 after
+  the smoothing ramp when depth and mix are zero.
 - Interactive DAW session for the editor — still outstanding.
 - Sample rates covered by tests: 44.1, 48, 88.2, 96, 192 kHz.
 

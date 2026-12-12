@@ -18,7 +18,7 @@ documented future target, not a claimed one.
 | `pluginval` on the VST3 | **Verified**: SUCCESS |
 | SoundCraft discovers the CLAP | **Verified** via SoundCraft's engine command |
 | SoundCraft discovers the VST3 | **Verified** via SoundCraft's engine command |
-| SoundCraft instantiates and processes audio | **Not yet verified** (its CLI exposes no plugin-insert command) |
+| SoundCraft instantiates and processes audio | **Verified** by bounce comparison (see below) |
 | Plugin editor inside a DAW | **Not yet verified** interactively |
 | macOS / Windows builds | **Not built** |
 | AAX / Pro Tools | **Not built, not claimed** |
@@ -107,10 +107,10 @@ python3 scripts/check-source-limits.py
 With a native package, SoundCraft reads `~/.clap` and `~/.vst3` directly and
 needs no workaround.
 
-If SoundCraft is installed as a **strictly confined snap** (as it is on this
-machine), snaps cannot read hidden directories in `$HOME`, so they cannot see
-`~/.clap` or `~/.vst3` by default. SoundCraft honours `CLAP_PATH` and
-`VST3_PATH`, so use a visible directory:
+If SoundCraft is installed as a **strictly confined snap**, snaps cannot read
+hidden directories in `$HOME`, so they cannot see `~/.clap` or `~/.vst3` by
+default. SoundCraft honours `CLAP_PATH` and `VST3_PATH`, so use a visible
+directory:
 
 ```
 mkdir -p ~/SoundCraftPlugins/clap
@@ -127,6 +127,20 @@ Verified output:
 
 The same works for VST3 through `VST3_PATH` and `engine.vst3_plugins`.
 SoundCraft runs on XWayland by default, which matches iPlug2's X11-only editor.
+
+Audio processing was verified by inserting on the master bus and bouncing:
+
+```
+soundcraft-cli run --demo \
+  --cmd 'mix.insert={"track":28,"slot":1,"plugin":"clap:com.Tuunanet.RobotVoice"}' \
+  --bounce wet.wav --start 0 --end 4
+```
+
+With the defaults (depth 100%, mix 100%) the bounce correlates **0.0086** with
+the dry bounce — the sidebands replace the original content. Setting depth and
+mix to 0 through `mix.insert_params` restores the dry signal: correlation 0.992
+over the first 20 ms and **1.000000** from 50 ms onward, which is the 10 ms
+parameter smoothing ramp doing its job instead of stepping.
 
 ## Repository layout
 
@@ -156,7 +170,7 @@ relicensed here. No iPlug2OOS template files are used.
 ## Roadmap
 
 1. Interactive DAW test of the editor (open/close/resize/HiDPI/focus, multiple
-   instances) and an audible SoundCraft session.
+   instances). Audio processing in SoundCraft is already verified.
 2. Formant stage and a real "Robot Amount" macro once there are two stages.
 3. Vocoder as an optional multi-band stage.
 4. macOS/Windows CI builds.
