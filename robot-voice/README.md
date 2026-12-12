@@ -104,10 +104,13 @@ python3 scripts/check-source-limits.py
 
 ## SoundCraft
 
-SoundCraft is installed here as a **strictly confined snap**. Snaps cannot read
-hidden directories in `$HOME`, so they cannot see `~/.clap` or `~/.vst3` by
-default. SoundCraft honours `CLAP_PATH` and `VST3_PATH`, so use a visible
-directory:
+With a native package, SoundCraft reads `~/.clap` and `~/.vst3` directly and
+needs no workaround.
+
+If SoundCraft is installed as a **strictly confined snap** (as it is on this
+machine), snaps cannot read hidden directories in `$HOME`, so they cannot see
+`~/.clap` or `~/.vst3` by default. SoundCraft honours `CLAP_PATH` and
+`VST3_PATH`, so use a visible directory:
 
 ```
 mkdir -p ~/SoundCraftPlugins/clap

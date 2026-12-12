@@ -135,9 +135,10 @@ Exact pins and licences: `THIRD_PARTY_NOTICES.md`.
 
 ## Technical risks
 
-1. **Snap confinement.** SoundCraft is a strict snap; `home` does not expose
-   hidden directories, so `~/.clap` and `~/.vst3` are invisible. Mitigated by
-   `CLAP_PATH`/`VST3_PATH` and a visible plugin directory.
+1. **Snap confinement.** SoundCraft is a strict snap on this machine; `home`
+   does not expose hidden directories, so `~/.clap` and `~/.vst3` are
+   invisible. Mitigated by `CLAP_PATH`/`VST3_PATH` and a visible plugin
+   directory; a native package would remove the constraint entirely.
 2. **glibc mismatch.** Plugins built against glibc 2.43 must resolve symbols
    inside the snap's `core26` runtime. No failure observed; the plugin loads
    in the engine. Not proven for every future dependency.
