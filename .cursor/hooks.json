@@ -3,6 +3,10 @@
     "postToolUse": [
       {
         "command": "bd cursor-hook postToolUse"
+      },
+      {
+        "matcher": "Read|Grep|Glob|Search|Shell",
+        "command": "node \"/home/tuunanet/git/tuunanet/audio-plugins/.cursor/hooks/graft-hooks.cjs\" cursor-post-tool || exit 0"
       }
     ],
     "preCompact": [
@@ -13,6 +17,16 @@
     "sessionStart": [
       {
         "command": "bd cursor-hook sessionStart"
+      }
+    ],
+    "afterMCPExecution": [
+      {
+        "command": "node \"/home/tuunanet/git/tuunanet/audio-plugins/.cursor/hooks/graft-hooks.cjs\" cursor-mcp || exit 0"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "node \"/home/tuunanet/git/tuunanet/audio-plugins/.cursor/hooks/graft-hooks.cjs\" cursor-session-end || exit 0"
       }
     ]
   },
